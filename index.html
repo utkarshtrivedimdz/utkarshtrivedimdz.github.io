@@ -3,19 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Utkarsh Trivedi</title>
-<meta name="description" content="Utkarsh Trivedi, author of The Drowned Hymn, an epic fantasy series. Book One, A Man Turned the River, comes out on 7 January 2027.">
+<title>Utkarsh Trivedi: writer, game maker, data architect</title>
+<meta name="description" content="Utkarsh Trivedi writes the epic fantasy series The Drowned Hymn and makes games, including Geofast: Battle of Nations. By day he architects enterprise data systems.">
 <meta property="og:title" content="Utkarsh Trivedi">
-<meta property="og:description" content="Author of The Drowned Hymn. Book One, A Man Turned the River, out 7 January 2027.">
+<meta property="og:description" content="Writer of The Drowned Hymn, maker of Geofast: Battle of Nations, architect of enterprise data systems.">
 <meta property="og:image" content="https://utkarshtrivedi.me/drowned-hymn/cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
 <style>
-/* The author's home: the same moonlit night as the book site, one name, one series, one book. */
+/* A portfolio in the book site's moonlit colours: name, then one section per kind of work, each with its picture beside its words. */
 :root {
   --night: #12142a;
   --night-deep: #0b0c1b;
+  --panel: rgba(10, 11, 26, 0.55);
+  --line: rgba(217, 214, 223, 0.16);
   --silver: #d9d6df;
   --mist: #9c99b2;
   --moon: #ece7da;
@@ -25,98 +27,170 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
   margin: 0;
-  min-height: 100vh;
-  background: radial-gradient(ellipse 70% 45% at 50% 0%, #23264a 0%, var(--night) 55%, var(--night-deep) 100%) var(--night-deep);
+  background: radial-gradient(ellipse 70% 40% at 50% 0%, #23264a 0%, var(--night) 55%, var(--night-deep) 100%) var(--night-deep);
   background-attachment: fixed;
   color: var(--silver);
-  font: 400 1.18rem/1.6 var(--f-body);
+  font: 400 1.16rem/1.6 var(--f-body);
 }
+a { color: var(--moon); text-underline-offset: 3px; text-decoration-color: rgba(217, 138, 74, 0.6); }
+a:hover { text-decoration-color: var(--ember); }
+a:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; border-radius: 2px; }
 .wrap {
-  max-width: 920px;
+  max-width: 1000px;
   margin: 0 auto;
-  padding-block: clamp(2.5rem, 8vw, 6rem);
   padding-inline: max(20px, env(safe-area-inset-left, 0px));
 }
-header { text-align: center; margin-bottom: clamp(2.5rem, 7vw, 4.5rem); }
+nav {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 0.4rem 1.6rem;
+  padding-top: 1.4rem;
+  font: 400 0.78rem/1 var(--f-display); letter-spacing: 0.22em; text-transform: uppercase;
+}
+nav a { color: var(--mist); text-decoration: none; padding: 0.4rem 0; }
+nav a:hover { color: var(--moon); }
+header { text-align: center; padding-block: clamp(3rem, 9vw, 6rem) clamp(2.5rem, 6vw, 4rem); }
 h1 {
-  font: 500 clamp(2.2rem, 6vw, 3.6rem)/1.1 var(--f-display);
-  letter-spacing: 0.08em;
-  color: var(--moon);
-  margin: 0;
+  font: 500 clamp(2.3rem, 6.4vw, 3.8rem)/1.1 var(--f-display);
+  letter-spacing: 0.08em; color: var(--moon); margin: 0;
 }
-.role {
-  font: 400 0.85rem/1 var(--f-display);
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--mist);
-  margin: 1.1rem 0 0;
+.roles {
+  font: 400 0.84rem/1.6 var(--f-display); letter-spacing: 0.26em; text-transform: uppercase;
+  color: var(--mist); margin: 1.1rem 0 0;
 }
-.book {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: clamp(1.8rem, 5vw, 3.5rem);
-  align-items: center;
+.lede { max-width: 54ch; margin: 1.6rem auto 0; color: var(--silver); }
+section { padding-block: clamp(2.5rem, 6vw, 4rem); border-top: 1px solid var(--line); }
+.kicker {
+  font: 500 0.78rem/1 var(--f-display); letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--ember); margin: 0 0 1.6rem; text-align: center;
 }
-.book a.cover { display: block; max-width: 300px; justify-self: center; width: 100%; }
-.book img {
-  display: block; width: 100%; height: auto; border-radius: 3px;
+h2 { font: 500 clamp(1.5rem, 3.4vw, 2.1rem)/1.2 var(--f-display); color: var(--moon); letter-spacing: 0.04em; margin: 0; }
+h3 { font: 500 1.15rem/1.3 var(--f-display); color: var(--moon); letter-spacing: 0.04em; margin: 0 0 0.4rem; }
+.meta { color: var(--mist); margin: 0.4rem 0 1rem; font-style: italic; }
+.work {
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(1.8rem, 5vw, 3.5rem); align-items: center;
+}
+.work p { margin: 0 0 1rem; max-width: 60ch; }
+.cover img {
+  display: block; width: 100%; max-width: 280px; margin: 0 auto; height: auto; border-radius: 3px;
   box-shadow: 0 30px 60px -20px rgba(0,0,0,0.8), 0 0 80px -10px rgba(140,140,200,0.18);
 }
-.series {
-  font: 500 0.8rem/1 var(--f-display);
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--mist);
-  margin: 0 0 0.9rem;
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; }
+.shots img {
+  display: block; width: 100%; height: auto; border-radius: 10px;
+  border: 1px solid var(--line); box-shadow: 0 20px 40px -18px rgba(0,0,0,0.8);
 }
-h2 {
-  font: 500 clamp(1.5rem, 3.4vw, 2.1rem)/1.2 var(--f-display);
-  color: var(--moon);
-  letter-spacing: 0.04em;
-  margin: 0;
+.facts { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.2rem; padding: 0; list-style: none; }
+.facts li {
+  font-size: 0.95rem; color: var(--moon);
+  border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem 0.8rem; background: var(--panel);
 }
-.date { color: var(--ember); margin: 0.6rem 0 1.2rem; }
-.tagline { font-style: italic; color: var(--moon); margin: 0 0 1.6rem; max-width: 36ch; }
+.buttons { display: flex; flex-wrap: wrap; gap: 0.7rem; }
 .go {
-  display: inline-block;
-  font: 500 0.85rem/1 var(--f-display);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--night-deep);
-  background: var(--moon);
-  padding: 0.95rem 1.4rem;
-  border-radius: 3px;
-  text-decoration: none;
+  display: inline-block; font: 500 0.8rem/1 var(--f-display); letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--night-deep); background: var(--moon); padding: 0.9rem 1.2rem; border-radius: 3px; text-decoration: none;
 }
-.go:hover, .go:focus-visible { background: #fff; }
-.go:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
-footer { text-align: center; color: var(--mist); font-size: 0.95rem; margin-top: clamp(3rem, 8vw, 5rem); }
-@media (max-width: 640px) {
-  .book { grid-template-columns: 1fr; text-align: center; }
-  .tagline { margin-inline: auto; }
+.go.ghost { background: transparent; color: var(--moon); border: 1px solid rgba(236, 231, 218, 0.45); }
+.go:hover { background: #fff; color: var(--night-deep); }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 1.3rem 1.4rem; }
+.card p { margin: 0 0 0.8rem; font-size: 1.05rem; }
+.card a { font-size: 1rem; }
+.about { max-width: 62ch; margin: 0 auto; text-align: center; }
+.about p { margin: 0 0 1rem; }
+footer { text-align: center; color: var(--mist); font-size: 0.95rem; padding-block: 2.5rem 3rem; border-top: 1px solid var(--line); }
+@media (max-width: 720px) {
+  .work { grid-template-columns: 1fr; }
+  .work.flip .shots { order: 2; }
+  .cards { grid-template-columns: 1fr; }
 }
 </style>
 </head>
 <body>
-<main class="wrap">
+<div class="wrap">
+  <nav aria-label="Sections">
+    <a href="#writing">Writing</a>
+    <a href="#games">Games</a>
+    <a href="#code">Code</a>
+    <a href="#about">About</a>
+  </nav>
+
   <header>
     <h1>Utkarsh Trivedi</h1>
-    <p class="role">Author</p>
+    <p class="roles">Writer &middot; Game maker &middot; Data architect</p>
+    <p class="lede">I write epic fantasy drawn from the ancient Vedic world, make strategy games played around the world, and by day architect enterprise data systems.</p>
   </header>
-  <section class="book" aria-labelledby="book-one">
-    <a class="cover" href="/drowned-hymn/"><img src="/drowned-hymn/cover.jpg" alt="Cover of A Man Turned the River, Book One of The Drowned Hymn" width="1000" height="1600"></a>
-    <div>
-      <p class="series">The Drowned Hymn &middot; Book One</p>
-      <h2 id="book-one">A Man Turned the River</h2>
-      <p class="date">Out 7 January 2027</p>
-      <p class="tagline">A kingdom built on a song. A boy who saw what the song hides.</p>
-      <a class="go" href="/drowned-hymn/">The world of the book &amp; reader list</a>
-    </div>
-  </section>
-  <footer>&copy; 2026 Utkarsh Trivedi</footer>
-</main>
+
+  <main>
+    <section id="writing" aria-labelledby="writing-h">
+      <p class="kicker">Writing</p>
+      <div class="work">
+        <a class="cover" href="/drowned-hymn/"><img src="/drowned-hymn/cover.jpg" alt="Cover of A Man Turned the River, Book One of The Drowned Hymn" width="1000" height="1600"></a>
+        <div>
+          <h2 id="writing-h">A Man Turned the River</h2>
+          <p class="meta">The Drowned Hymn, Book One &middot; out 7 January 2027 on Kindle</p>
+          <p>A kingdom built on a song. A boy who saw what the song hides.</p>
+          <p>An epic fantasy in three books, set in a world of river kingdoms, rival houses and a hymn that every house must sing back to its king. Every person in the book has a painted portrait at the reader site.</p>
+          <div class="buttons">
+            <a class="go" href="/drowned-hymn/">The world of the book</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="games" aria-labelledby="games-h">
+      <p class="kicker">Games</p>
+      <div class="work flip">
+        <div class="shots">
+          <img src="img/geofast-01_battle.jpg" alt="Geofast battle screen: ten nations in a ring, each with a leader, hearts and nukes, and a row of weapons below" width="560" height="1211" loading="lazy">
+          <img src="img/geofast-02_tw_map.jpg" alt="Geofast world map of the Americas split into coloured hex territories with national flags" width="560" height="1211" loading="lazy">
+          <img src="img/geofast-03_weapons.jpg" alt="Geofast upgrade screen: weapons to unlock with coins, among them a hammer, bomb, dynamite, hacker, magnet and tank" width="560" height="1211" loading="lazy">
+        </div>
+        <div>
+          <h2 id="games-h">Geofast: Battle of Nations</h2>
+          <p class="meta">Geofast Games &middot; iPhone, iPad and Android</p>
+          <ul class="facts">
+            <li>500K+ downloads on Google Play</li>
+            <li>Online multiplayer</li>
+            <li>Every real-world country</li>
+          </ul>
+          <p>A turn-based strategy war game. Choose your nation, upgrade its arsenal and battle players from all over the world in real time. The top player of each country becomes its Nation Leader and sets its allies and enemies. Every country has its own leader, anthem and special weapons.</p>
+          <div class="buttons">
+            <a class="go" href="https://apps.apple.com/app/id6740595527">App Store</a>
+            <a class="go ghost" href="https://play.google.com/store/apps/details?id=com.geofast.geofastbattleofnations">Google Play</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="code" aria-labelledby="code-h">
+      <p class="kicker" id="code-h">Code</p>
+      <div class="cards">
+        <article class="card">
+          <h3>Godot Apple Sign-In plugin</h3>
+          <p>A SwiftGodot plugin that adds Sign in with Apple to Godot 4 games on iOS.</p>
+          <a href="https://github.com/utkarshtrivedimdz/godot-apple-signin-plugin">github.com/utkarshtrivedimdz/godot-apple-signin-plugin</a>
+        </article>
+        <article class="card">
+          <h3>Hey Claude</h3>
+          <p>Hands-free voice control for Claude Code in VS Code on macOS: say a wake word, dictate, and a spoken command submits. Offline and always listening.</p>
+          <a href="https://github.com/utkarshtrivedimdz/hey-claude">github.com/utkarshtrivedimdz/hey-claude</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-h">
+      <p class="kicker" id="about-h">About</p>
+      <div class="about">
+        <p>By day I architect enterprise data systems and build indie strategy games; by night I write character-driven sagas about power, duty and myth.</p>
+        <p>I live in Bengaluru, India. In my spare time I follow orbital spaceflight, bake from scratch, and introduce my daughter to the worlds of fantasy.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>&copy; 2026 Utkarsh Trivedi &middot; <a href="https://github.com/utkarshtrivedimdz">GitHub</a></footer>
+</div>
 </body>
 </html>
