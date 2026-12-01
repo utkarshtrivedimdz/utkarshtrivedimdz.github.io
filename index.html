@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Utkarsh Trivedi: writer, game maker, data architect</title>
-<meta name="description" content="Utkarsh Trivedi writes the epic fantasy series The Drowned Hymn and built Geofast: Battle of Nations, a strategy game with 500K+ downloads on Google Play. By day he architects enterprise data systems.">
+<title>Utkarsh Trivedi: writer and game-studio CTO</title>
+<meta name="description" content="Utkarsh Trivedi writes the epic fantasy series The Drowned Hymn and built Geofast: Battle of Nations, a strategy game with 500K+ downloads on Google Play. Before that, 8+ years building enterprise data platforms.">
 <meta property="og:title" content="Utkarsh Trivedi">
-<meta property="og:description" content="Writer of The Drowned Hymn. Maker of Geofast: Battle of Nations. Architect of enterprise data systems.">
+<meta property="og:description" content="Writer of The Drowned Hymn. Co-founder and CTO of Geofast Games.">
 <meta property="og:image" content="https://utkarshtrivedi.me/img/geofast-teaser-poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,6 +57,8 @@ a:focus-visible, .go:focus-visible { outline: 2px solid var(--ember); outline-of
 
 /* Hero */
 .hero { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 3.5rem); align-items: center; padding-block: clamp(3rem, 8vw, 5.5rem) clamp(2rem, 5vw, 3rem); }
+.monogram img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+.monogram.photo { padding: 0; overflow: hidden; border: 2px solid rgba(236, 231, 218, 0.5); }
 .monogram {
   width: clamp(120px, 18vw, 170px); aspect-ratio: 1; border-radius: 50%;
   display: grid; place-items: center;
@@ -123,6 +125,19 @@ h3 { font: 500 1.05rem/1.3 var(--f-display); color: var(--moon); letter-spacing:
 }
 .stmt p { margin: 0 0 0.8rem; max-width: 66ch; }
 
+/* Experience */
+.exp { border-top: 1px solid var(--line); padding-block: clamp(2.5rem, 6vw, 4rem); scroll-margin-top: 1rem; }
+.exp > h2 { font: 500 clamp(1.6rem, 3.6vw, 2.2rem)/1.2 var(--f-display); color: var(--moon); letter-spacing: 0.04em; margin: 0 0 1.8rem; }
+.job { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.4rem 1.6rem; padding: 1.1rem 0; border-bottom: 1px dashed var(--line); }
+.job:last-of-type { border-bottom: 0; }
+.when { font: 400 0.8rem/1.6 var(--f-mono); color: var(--mist); padding-top: 0.2rem; }
+.job h3 { margin: 0; }
+.job .org { color: var(--ember); font-style: italic; margin: 0 0 0.4rem; }
+.job ul { margin: 0; padding-left: 1.1rem; }
+.job li::marker { color: var(--ember); }
+.edu { margin-top: 1.4rem; color: var(--mist); }
+@media (max-width: 720px) { .job { grid-template-columns: 1fr; } }
+
 /* Sign-off */
 .bye { border-top: 1px solid var(--line); text-align: center; padding-block: clamp(2.5rem, 6vw, 4rem) 2rem; }
 .bye .monogram { margin: 1.2rem auto; width: 96px; font-size: 1.8rem; }
@@ -151,25 +166,27 @@ footer { text-align: center; color: var(--mist); font-size: 0.95rem; padding-bot
     <a class="mark" href="#top" aria-label="Utkarsh Trivedi, back to top">UT</a>
     <nav aria-label="Sections">
       <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
 
   <header class="hero">
-    <div class="monogram" aria-hidden="true">UT</div>
+    <div class="monogram photo"><img src="img/headshot.jpg" alt="Utkarsh Trivedi" width="400" height="400"></div>
     <div>
       <h1>Utkarsh Trivedi</h1>
-      <p class="roles">Writer &middot; Game maker &middot; Data architect</p>
-      <p>I write epic fantasy drawn from the ancient Vedic world and build strategy games that people play all over the world. By day I architect enterprise data systems.</p>
+      <p class="roles">Writer &middot; Co-founder &amp; CTO, Geofast Games</p>
+      <p>I write epic fantasy drawn from the ancient Vedic world, and I build real-time multiplayer games played all over the world. Before Geofast I spent 8+ years building enterprise data platforms.</p>
       <p class="facts-title">Quick facts</p>
       <ul class="quick">
         <li>Author of <em>The Drowned Hymn</em>, an epic fantasy in three books; Book One is out on 7 January 2027</li>
-        <li>Built and runs Geofast: Battle of Nations, 500K+ downloads on Google Play</li>
-        <li>Built the game end to end: client, game server, tools, trailer and store pages</li>
+        <li>Co-founded Geofast Games and bootstrapped Geofast: Battle of Nations to 500K+ installs and a six-figure (USD) run-rate in its first year</li>
+        <li>Designed and built its full technical stack: Godot client, multiplayer server, live ops</li>
+        <li>Before that, 8+ years at Mondelēz International leading data and cloud architecture</li>
         <li>Designed his own book cover, in code</li>
       </ul>
-      <p class="where">Based in Bengaluru, India.</p>
+      <p class="where">Based in Bengaluru, India &middot; <a href="https://www.linkedin.com/in/utkarshtrivedi/">LinkedIn</a></p>
     </div>
   </header>
   <p class="hint">Scroll down for the work, or jump straight to what interests you.</p>
@@ -182,6 +199,7 @@ footer { text-align: center; color: var(--mist); font-size: 0.95rem; padding-bot
           <li><a href="#drowned-hymn">A Man Turned the River</a> <span>&middot; novel, 2027</span></li>
           <li><a href="#geofast">Geofast: Battle of Nations</a> <span>&middot; game, 2025</span></li>
           <li><a href="#other">Other works</a> <span>&middot; open-source code</span></li>
+          <li><a href="#experience">Experience</a> <span>&middot; 2012 to now</span></li>
         </ul>
       </div>
       <div>
@@ -189,7 +207,7 @@ footer { text-align: center; color: var(--mist); font-size: 0.95rem; padding-bot
         <ul>
           <li><a href="#as-writer">as a writer</a></li>
           <li><a href="#as-maker">as a game maker</a></li>
-          <li><a href="#as-engineer">as an engineer</a></li>
+          <li><a href="#as-engineer">as an engineer and leader</a></li>
         </ul>
       </div>
     </div>
@@ -216,14 +234,14 @@ footer { text-align: center; color: var(--mist); font-size: 0.95rem; padding-bot
 
     <section class="project" id="geofast" aria-labelledby="gf-h">
       <h2 id="gf-h">Geofast: Battle of Nations</h2>
-      <p class="credit">Founder, designer, developer | Geofast Games | 2025 to now</p>
+      <p class="credit">Co-founder &amp; CTO | Geofast Games | January 2025 to now</p>
       <div class="media">
         <video controls muted playsinline preload="metadata" poster="img/geofast-teaser-poster.jpg" width="1280" height="720">
           <source src="img/geofast-teaser.mp4" type="video/mp4">
         </video>
       </div>
       <p class="logline">Choose your nation, upgrade your arsenal, and prove your country is the strongest.</p>
-      <p>A turn-based strategy war game played online against people from all over the world. Every real-world country has its own leader, anthem and special weapons, and the top player of each country becomes its Nation Leader, who decides its allies and enemies. It has passed <b>500,000 downloads</b> on Google Play.</p>
+      <p>A turn-based strategy war game played online against people from all over the world. Every real-world country has its own leader, anthem and special weapons, and the top player of each country becomes its Nation Leader, who decides its allies and enemies. Bootstrapped to <b>500K+ organic installs</b> and a six-figure (USD) run-rate within its first year.</p>
       <p class="links"><a href="https://apps.apple.com/app/id6740595527">App Store</a> <span class="sep">|</span> <a href="https://play.google.com/store/apps/details?id=com.geofast.geofastbattleofnations">Google Play</a> <span class="sep">|</span> <a href="https://geofastgames.com">geofastgames.com</a> <span class="sep">|</span> <a href="https://www.youtube.com/@geofast_">YouTube</a> <span class="sep">|</span> <a href="https://discord.gg/czV5cM8rux">Discord</a></p>
       <div class="media strip">
         <img src="img/geofast-01_battle.jpg" alt="Battle screen: ten nations in a ring, each with a leader, hearts and nukes, and a row of weapons below" width="560" height="1211" loading="lazy">
@@ -232,13 +250,15 @@ footer { text-align: center; color: var(--mist); font-size: 0.95rem; padding-bot
       </div>
       <h3>What I did for the game</h3>
       <ul class="did">
-        <li>Designed the game and built the client in <b>Godot 4</b>, for iPhone, iPad and Android</li>
-        <li>Wrote the multiplayer <b>game server</b> on Nakama: matches, leaderboards, Nation Leaders and diplomacy</li>
+        <li>Designed and built the <b>full technical stack</b></li>
+        <li><b>Client</b> in Godot 4, for iPhone, iPad and Android: 9-player synchronous combat with deterministic battles and state sync</li>
+        <li><b>Backend</b> on Nakama: real-time multiplayer matches, the in-game economy, leaderboards, Nation Leaders and diplomacy</li>
+        <li><b>Live ops</b>: CI/CD pipelines, version-tagged backend deploys and monitoring dashboards</li>
         <li>Wrote native plugins for Godot, among them <b>Sign in with Apple</b>, now open source</li>
         <li>Built the tools around it: an economy simulator, analytics and revenue dashboards, an AI art pipeline, and a Discord moderation bot</li>
-        <li>Translated the game for players worldwide, and made the trailer, store pages and website</li>
+        <li>Translated the game for players worldwide</li>
       </ul>
-      <ul class="tags"><li>#Strategy</li><li>#Multiplayer</li><li>#Godot</li><li>#Nakama</li><li>#iOS</li><li>#Android</li><li>#Solo</li></ul>
+      <ul class="tags"><li>#Strategy</li><li>#Multiplayer</li><li>#Godot</li><li>#Nakama</li><li>#iOS</li><li>#Android</li><li>#LiveOps</li><li>#Bootstrapped</li></ul>
     </section>
 
     <section class="project" id="other" aria-labelledby="ow-h">
@@ -261,6 +281,50 @@ footer { text-align: center; color: var(--mist); font-size: 0.95rem; padding-bot
       </div>
     </section>
 
+    <section class="exp" id="experience" aria-labelledby="exp-h">
+      <h2 id="exp-h">Experience</h2>
+      <div class="job">
+        <p class="when">Jan 2025 &ndash; now</p>
+        <div>
+          <h3>Co-founder &amp; CTO</h3>
+          <p class="org">Geofast Games &middot; Belgium, hybrid</p>
+          <ul><li>Bootstrapped Geofast: Battle of Nations to 500K+ organic installs and a six-figure (USD) run-rate in its first year</li><li>Designed and built the full technical stack: backend, client and live ops</li></ul>
+        </div>
+      </div>
+      <div class="job">
+        <p class="when">Jun 2021 &ndash; Apr 2025</p>
+        <div>
+          <h3>Innovation POD Lead, Solution Architect III (GCP)</h3>
+          <p class="org">Mondelēz International</p>
+          <ul><li>Led a seven-person agile innovation team for the company's digital transformation programme with Google</li><li>Built a real-time product for monitoring third-party logistics across order-to-cash (BigQuery, Power BI)</li><li>Built master-data mapping for master data management and customer profitability analysis (Tamr, BigQuery)</li></ul>
+        </div>
+      </div>
+      <div class="job">
+        <p class="when">Apr 2020 &ndash; Jun 2021</p>
+        <div>
+          <h3>Solution Architect II, Data and Analytics</h3>
+          <p class="org">Mondelēz International &middot; Mumbai</p>
+          <ul><li>Delivered cloud migration, a cloud sandbox for innovation, predictive analytics, self-service enablement and a multi-cloud data strategy (Azure and GCP)</li></ul>
+        </div>
+      </div>
+      <div class="job">
+        <p class="when">May 2017 &ndash; Apr 2020</p>
+        <div>
+          <h3>Solution Architect I, Data and Analytics</h3>
+          <p class="org">Mondelēz International &middot; Mumbai</p>
+          <ul><li>Big data analytics and solution architecture, including Apache Spark</li></ul>
+        </div>
+      </div>
+      <div class="job">
+        <p class="when">Jul 2012 &ndash; Feb 2015</p>
+        <div>
+          <h3>Manager</h3>
+          <p class="org">Reliance &middot; Mumbai</p>
+        </div>
+      </div>
+      <p class="edu">Education: MBA, Indian Institute of Management Mumbai &middot; Indian Institute of Technology Kanpur</p>
+    </section>
+
     <section class="about" id="about" aria-labelledby="about-h">
       <h2 id="about-h">But who is Utkarsh?</h2>
       <p class="sub">One person, three trades, and they feed each other.</p>
@@ -272,12 +336,12 @@ footer { text-align: center; color: var(--mist); font-size: 0.95rem; padding-bot
 
       <div class="stmt" id="as-maker">
         <h3>&ldquo;I ship, and then I keep shipping.&rdquo;</h3>
-        <p>Geofast went from an empty project in late 2024 to a live game on both stores, played online by people all over the world. Since then I have kept it running: new weapons, new seasons, the server, the community and the numbers.</p>
+        <p>Geofast went from an empty project in late 2024 to a live game on both stores, played online by people all over the world, with no outside funding. Since then I have kept it running: the server, the deploys, the dashboards and the community.</p>
       </div>
 
       <div class="stmt" id="as-engineer">
         <h3>&ldquo;Good systems are the ones nobody notices.&rdquo;</h3>
-        <p>By day I architect enterprise data systems. The same habits run through the games and the books: build the tool that checks the work, keep one source of truth, and let the data say what is happening.</p>
+        <p>For eight years at Mondelēz International I built enterprise data platforms on Google Cloud and Azure, and led a seven-person innovation team. The same habits run through the games and the books: build the tool that checks the work, keep one source of truth, and let the data say what is happening.</p>
       </div>
 
       <div class="stmt">
@@ -288,10 +352,11 @@ footer { text-align: center; color: var(--mist); font-size: 0.95rem; padding-bot
 
     <section class="bye" id="contact" aria-labelledby="bye-h">
       <p class="hint" style="margin:0">Oh, you scrolled to the bottom! This site is hand-made, one HTML file.</p>
-      <div class="monogram" aria-hidden="true">UT</div>
+      <div class="monogram photo"><img src="img/headshot.jpg" alt="" width="400" height="400" loading="lazy"></div>
       <h2 class="cta" id="bye-h">Want to talk books, games or data?</h2>
       <div class="buttons">
-        <a class="go" href="https://github.com/utkarshtrivedimdz">GitHub</a>
+        <a class="go" href="https://www.linkedin.com/in/utkarshtrivedi/">LinkedIn</a>
+        <a class="go ghost" href="https://github.com/utkarshtrivedimdz">GitHub</a>
         <a class="go ghost" href="https://discord.gg/czV5cM8rux">Geofast Discord</a>
         <a class="go ghost" href="/drowned-hymn/">Reader list</a>
       </div>
