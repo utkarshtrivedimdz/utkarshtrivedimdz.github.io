@@ -17,7 +17,7 @@ const STOPS = [
     line: 'This is the game I fight in. Come and see.' },
   { id: 'trailer', who: 'VL', name: 'The Champion', h: 1.2, base: 'idle', hover: 'taunt', click: 'laughing', prop: 'tv',
     line: 'I am the villain of the trailer. Press play.' },
-  { id: 'drowned-hymn', who: 'MX', name: 'The old ranger', h: 0.92, base: 'sit_idle', hover: 'sit_point', click: 'sit_laugh', seat: true, prop: 'book',
+  { id: 'drowned-hymn', who: 'MX', name: 'The old ranger', h: 0.92, base: 'sit_idle', hover: 'sit_point', click: 'sit_laugh', seat: true, turn: 'mixamorigNeck', prop: 'book',
     line: 'He wrote a whole book. Not one tank in it. I checked.' },
   { id: 'experience', who: 'IN', name: 'The soldier', h: 0.96, base: 'idle', hover: 'thumbs_up', click: 'standing_cheering', prop: 'blocks',
     line: 'Before the games: years of data platforms. Here is the record.' },
@@ -205,7 +205,7 @@ function start() {
       const mixer = new THREE.AnimationMixer(root); const actions = {};
       for (const a of g.animations) actions[a.name] = mixer.clipAction(a);
       const eyes = []; root.traverse(o => { if (/^(white|iris|irisrim|pupil|glint2?|lid|lidlow|lash|glow|core|low)[LR]$/.test(o.name)) eyes.push([o, o.scale.y]); });
-      const ch = { stop: s, root: holder, mixer, actions, eyes, blink: 2 + Math.random() * 4, head: root.getObjectByName('mixamorigHead'), hips: root.getObjectByName('mixamorigHips'), yaw: 0, pitch: 0, born: clock.elapsedTime };
+      const ch = { stop: s, root: holder, mixer, actions, eyes, blink: 2 + Math.random() * 4, head: root.getObjectByName('mixamorigHead'), turn: root.getObjectByName(s.turn || 'mixamorigHead'), hips: root.getObjectByName('mixamorigHips'), yaw: 0, pitch: 0, born: clock.elapsedTime };
       mixer.addEventListener('finished', () => { ch.once = false; play(ch, hovered === s ? s.hover : s.base); });
       s.ch = ch; s.bay.add(holder); play(ch, s.base, false, 0); seatOrStand(s);
       loaded++; stage.style.setProperty('--loaded', loaded / STOPS.length); if (loaded === STOPS.length) stage.classList.add('ready');
@@ -297,7 +297,7 @@ function start() {
         ch.head.getWorldPosition(hp); const dx = lookAt.x - hp.x, dy = lookAt.y - hp.y, dz = lookAt.z - hp.z;
         const yaw = THREE.MathUtils.clamp(Math.atan2(dx, dz) - ch.root.rotation.y, -0.7, 0.7), pitch = THREE.MathUtils.clamp(Math.atan2(dy, Math.hypot(dx, dz)), -0.35, 0.4);
         const k = 1 - Math.pow(0.002, dt); ch.yaw += (yaw - ch.yaw) * k; ch.pitch += (pitch - ch.pitch) * k;
-        eul.set(-ch.pitch * 0.8, ch.yaw * 0.8, 0); ch.head.quaternion.multiply(q.setFromEuler(eul));
+        eul.set(-ch.pitch * 0.8, ch.yaw * 0.8, 0); (ch.turn || ch.head).quaternion.multiply(q.setFromEuler(eul));
       }
       if (!calm && ch.eyes.length) {      // a blink: the eye parts squash flat for a moment
         if (t > ch.blink + 0.16) ch.blink = t + 1.5 + Math.random() * 4.5;
