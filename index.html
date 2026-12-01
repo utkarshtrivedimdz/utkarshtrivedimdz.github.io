@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Utkarsh Trivedi: writer and game-studio CTO</title>
-<meta name="description" content="Utkarsh Trivedi writes the epic fantasy series The Drowned Hymn and built Geofast: Battle of Nations, a strategy game with 500K+ downloads on Google Play. Before that, 8+ years building enterprise data platforms.">
+<meta name="description" content="Utkarsh Trivedi writes the epic fantasy series The Drowned Hymn and built Geofast: Battle of Nations, a strategy game he bootstrapped from zero to 500K+ organic downloads and USD 150K in revenue. Before that, 8+ years building enterprise data platforms.">
 <meta property="og:title" content="Utkarsh Trivedi">
 <meta property="og:description" content="Writer of The Drowned Hymn. Co-founder and CTO of Geofast Games.">
 <meta property="og:image" content="https://utkarshtrivedi.me/img/geofast-teaser-poster.jpg">
@@ -125,6 +125,14 @@ h3 { font: 500 1.05rem/1.3 var(--f-display); color: var(--moon); letter-spacing:
 }
 .stmt p { margin: 0 0 0.8rem; max-width: 66ch; }
 
+/* Highlight figures */
+.hl { color: var(--moon); font-weight: 500; font-style: normal; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; margin: 0 0 1.4rem; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-top: 2px solid var(--ember); border-radius: 4px; padding: 1rem 1.1rem; }
+.stat b { display: block; font: 500 clamp(1.6rem, 4vw, 2.3rem)/1.1 var(--f-display); color: var(--moon); letter-spacing: 0.02em; }
+.stat span { color: var(--mist); font-size: 1rem; }
+@media (max-width: 520px) { .stats { grid-template-columns: 1fr; } }
+
 /* Experience */
 .exp { border-top: 1px solid var(--line); padding-block: clamp(2.5rem, 6vw, 4rem); scroll-margin-top: 1rem; }
 .exp > h2 { font: 500 clamp(1.6rem, 3.6vw, 2.2rem)/1.2 var(--f-display); color: var(--moon); letter-spacing: 0.04em; margin: 0 0 1.8rem; }
@@ -181,7 +189,7 @@ footer { text-align: center; color: var(--mist); font-size: 0.95rem; padding-bot
       <p class="facts-title">Quick facts</p>
       <ul class="quick">
         <li>Author of <em>The Drowned Hymn</em>, an epic fantasy in three books; Book One is out on 7 January 2027</li>
-        <li>Co-founded Geofast Games and bootstrapped Geofast: Battle of Nations to 500K+ installs and a six-figure (USD) run-rate in its first year</li>
+        <li><b class="hl">Bootstrapped Geofast Games from zero to one: 500K+ organic downloads and USD 150K in revenue</b></li>
         <li>Designed and built its full technical stack: Godot client, multiplayer server, live ops</li>
         <li>Before that, 8+ years at Mondelēz International leading data and cloud architecture</li>
         <li>Designed his own book cover, in code</li>
@@ -235,13 +243,18 @@ footer { text-align: center; color: var(--mist); font-size: 0.95rem; padding-bot
     <section class="project" id="geofast" aria-labelledby="gf-h">
       <h2 id="gf-h">Geofast: Battle of Nations</h2>
       <p class="credit">Co-founder &amp; CTO | Geofast Games | January 2025 to now</p>
+      <div class="stats">
+        <div class="stat"><b>500K+</b><span>organic downloads</span></div>
+        <div class="stat"><b>USD 150K</b><span>revenue</span></div>
+        <div class="stat"><b>0 &rarr; 1</b><span>bootstrapped, no outside funding</span></div>
+      </div>
       <div class="media">
         <video controls muted playsinline preload="metadata" poster="img/geofast-teaser-poster.jpg" width="1280" height="720">
           <source src="img/geofast-teaser.mp4" type="video/mp4">
         </video>
       </div>
       <p class="logline">Choose your nation, upgrade your arsenal, and prove your country is the strongest.</p>
-      <p>A turn-based strategy war game played online against people from all over the world. Every real-world country has its own leader, anthem and special weapons, and the top player of each country becomes its Nation Leader, who decides its allies and enemies. Bootstrapped to <b>500K+ organic installs</b> and a six-figure (USD) run-rate within its first year.</p>
+      <p>A turn-based strategy war game played online against people from all over the world. Every real-world country has its own leader, anthem and special weapons, and the top player of each country becomes its Nation Leader, who decides its allies and enemies. Bootstrapped from zero to one with no outside funding.</p>
       <p class="links"><a href="https://apps.apple.com/app/id6740595527">App Store</a> <span class="sep">|</span> <a href="https://play.google.com/store/apps/details?id=com.geofast.geofastbattleofnations">Google Play</a> <span class="sep">|</span> <a href="https://geofastgames.com">geofastgames.com</a> <span class="sep">|</span> <a href="https://www.youtube.com/@geofast_">YouTube</a> <span class="sep">|</span> <a href="https://discord.gg/czV5cM8rux">Discord</a></p>
       <div class="media strip">
         <img src="img/geofast-01_battle.jpg" alt="Battle screen: ten nations in a ring, each with a leader, hearts and nukes, and a row of weapons below" width="560" height="1211" loading="lazy">
@@ -288,7 +301,7 @@ footer { text-align: center; color: var(--mist); font-size: 0.95rem; padding-bot
         <div>
           <h3>Co-founder &amp; CTO</h3>
           <p class="org">Geofast Games &middot; Belgium, hybrid</p>
-          <ul><li>Bootstrapped Geofast: Battle of Nations to 500K+ organic installs and a six-figure (USD) run-rate in its first year</li><li>Designed and built the full technical stack: backend, client and live ops</li></ul>
+          <ul><li>Bootstrapped Geofast Games from zero to one: 500K+ organic downloads and USD 150K in revenue</li><li>Designed and built the full technical stack: backend, client and live ops</li></ul>
         </div>
       </div>
       <div class="job">
