@@ -89,6 +89,8 @@ h1 { font: 500 clamp(2.2rem, 6vw, 3.5rem)/1.1 var(--f-display); letter-spacing: 
 .project h2 { font: 500 clamp(1.6rem, 3.6vw, 2.2rem)/1.2 var(--f-display); color: var(--moon); letter-spacing: 0.04em; margin: 0; }
 .credit { font-style: italic; color: var(--ember); margin: 0.4rem 0 1.4rem; }
 .media { margin: 0 0 1.4rem; }
+.yt { position: relative; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 60px -25px rgba(0,0,0,0.85); background: #000; }
+.yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .media video, .media img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); box-shadow: 0 30px 60px -25px rgba(0,0,0,0.85); }
 .strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; }
 .strip img { border-radius: 10px; }
@@ -249,13 +251,11 @@ footer { text-align: center; color: var(--mist); font-size: 0.95rem; padding-bot
         <div class="stat"><b>0 &rarr; 1</b><span>bootstrapped, no outside funding</span></div>
       </div>
       <div class="media">
-        <video controls muted playsinline preload="metadata" poster="img/geofast-teaser-poster.jpg" width="1280" height="720">
-          <source src="img/geofast-teaser.mp4" type="video/mp4">
-        </video>
+        <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/kGL54_y-HdA?rel=0" title="Geofast: Battle of Nations | Last Heart (Official Trailer)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
       </div>
       <p class="logline">Choose your nation, upgrade your arsenal, and prove your country is the strongest.</p>
       <p>A turn-based strategy war game played online against people from all over the world. Every real-world country has its own leader, anthem and special weapons, and the top player of each country becomes its Nation Leader, who decides its allies and enemies. Bootstrapped from zero to one with no outside funding.</p>
-      <p class="links"><a href="https://apps.apple.com/app/id6740595527">App Store</a> <span class="sep">|</span> <a href="https://play.google.com/store/apps/details?id=com.geofast.geofastbattleofnations">Google Play</a> <span class="sep">|</span> <a href="https://geofastgames.com">geofastgames.com</a> <span class="sep">|</span> <a href="https://www.youtube.com/@geofast_">YouTube</a> <span class="sep">|</span> <a href="https://discord.gg/czV5cM8rux">Discord</a></p>
+      <p class="links"><a href="https://apps.apple.com/app/id6740595527">App Store</a> <span class="sep">|</span> <a href="https://play.google.com/store/apps/details?id=com.geofast.geofastbattleofnations">Google Play</a> <span class="sep">|</span> <a href="https://geofastgames.com">geofastgames.com</a> <span class="sep">|</span> <a href="https://www.youtube.com/watch?v=kGL54_y-HdA">Watch the trailer on YouTube</a> <span class="sep">|</span> <a href="https://discord.gg/czV5cM8rux">Discord</a></p>
       <div class="media strip">
         <img src="img/geofast-01_battle.jpg" alt="Battle screen: ten nations in a ring, each with a leader, hearts and nukes, and a row of weapons below" width="560" height="1211" loading="lazy">
         <img src="img/geofast-02_tw_map.jpg" alt="World map of the Americas split into coloured hex territories with national flags" width="560" height="1211" loading="lazy">
