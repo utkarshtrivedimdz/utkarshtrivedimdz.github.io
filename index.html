@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Utkarsh Trivedi</title>
+<meta name="description" content="Utkarsh Trivedi, author of The Drowned Hymn, an epic fantasy series. Book One, A Man Turned the River, comes out on 7 January 2027.">
+<meta property="og:title" content="Utkarsh Trivedi">
+<meta property="og:description" content="Author of The Drowned Hymn. Book One, A Man Turned the River, out 7 January 2027.">
+<meta property="og:image" content="https://utkarshtrivedi.me/drowned-hymn/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* The author's home: the same moonlit night as the book site, one name, one series, one book. */
+:root {
+  --night: #12142a;
+  --night-deep: #0b0c1b;
+  --silver: #d9d6df;
+  --mist: #9c99b2;
+  --moon: #ece7da;
+  --ember: #d98a4a;
+  --f-display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --f-body: "EB Garamond", Garamond, "Times New Roman", serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse 70% 45% at 50% 0%, #23264a 0%, var(--night) 55%, var(--night-deep) 100%) var(--night-deep);
+  background-attachment: fixed;
+  color: var(--silver);
+  font: 400 1.18rem/1.6 var(--f-body);
+}
+.wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  padding-block: clamp(2.5rem, 8vw, 6rem);
+  padding-inline: max(20px, env(safe-area-inset-left, 0px));
+}
+header { text-align: center; margin-bottom: clamp(2.5rem, 7vw, 4.5rem); }
+h1 {
+  font: 500 clamp(2.2rem, 6vw, 3.6rem)/1.1 var(--f-display);
+  letter-spacing: 0.08em;
+  color: var(--moon);
+  margin: 0;
+}
+.role {
+  font: 400 0.85rem/1 var(--f-display);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--mist);
+  margin: 1.1rem 0 0;
+}
+.book {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(1.8rem, 5vw, 3.5rem);
+  align-items: center;
+}
+.book a.cover { display: block; max-width: 300px; justify-self: center; width: 100%; }
+.book img {
+  display: block; width: 100%; height: auto; border-radius: 3px;
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,0.8), 0 0 80px -10px rgba(140,140,200,0.18);
+}
+.series {
+  font: 500 0.8rem/1 var(--f-display);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--mist);
+  margin: 0 0 0.9rem;
+}
+h2 {
+  font: 500 clamp(1.5rem, 3.4vw, 2.1rem)/1.2 var(--f-display);
+  color: var(--moon);
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+.date { color: var(--ember); margin: 0.6rem 0 1.2rem; }
+.tagline { font-style: italic; color: var(--moon); margin: 0 0 1.6rem; max-width: 36ch; }
+.go {
+  display: inline-block;
+  font: 500 0.85rem/1 var(--f-display);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--night-deep);
+  background: var(--moon);
+  padding: 0.95rem 1.4rem;
+  border-radius: 3px;
+  text-decoration: none;
+}
+.go:hover, .go:focus-visible { background: #fff; }
+.go:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; }
+footer { text-align: center; color: var(--mist); font-size: 0.95rem; margin-top: clamp(3rem, 8vw, 5rem); }
+@media (max-width: 640px) {
+  .book { grid-template-columns: 1fr; text-align: center; }
+  .tagline { margin-inline: auto; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Utkarsh Trivedi</h1>
+    <p class="role">Author</p>
+  </header>
+  <section class="book" aria-labelledby="book-one">
+    <a class="cover" href="/drowned-hymn/"><img src="/drowned-hymn/cover.jpg" alt="Cover of A Man Turned the River, Book One of The Drowned Hymn" width="1000" height="1600"></a>
+    <div>
+      <p class="series">The Drowned Hymn &middot; Book One</p>
+      <h2 id="book-one">A Man Turned the River</h2>
+      <p class="date">Out 7 January 2027</p>
+      <p class="tagline">A kingdom built on a song. A boy who saw what the song hides.</p>
+      <a class="go" href="/drowned-hymn/">The world of the book &amp; reader list</a>
+    </div>
+  </section>
+  <footer>&copy; 2026 Utkarsh Trivedi</footer>
+</main>
+</body>
+</html>
