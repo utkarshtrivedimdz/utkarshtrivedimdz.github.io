@@ -216,12 +216,15 @@ function start() {
   // ---- camera fit: the unit fills the stage, leaving room for the title above and labels below
   const view = { x: 0, y: 0, dist: 10 };
   function fit() {
-    const w = stage.clientWidth, h = stage.clientHeight, asp = w / h;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(w, h, false);
-    const want = asp >= 1.25 ? 3 : 2; if (want !== cols) buildUnit(want);
+    const w = stage.clientWidth, screen = w / window.innerHeight;
+    const want = screen >= 1.25 ? 3 : screen < 0.72 && w < 560 ? 1 : 2; if (want !== cols) buildUnit(want);
     const W = cols * BW + T * 2 + 0.3, H = rows * BH + T * 2;
     const hello = stage.querySelector('.hello');
-    const top = Math.min(0.42, (hello.offsetTop + hello.offsetHeight + 14) / h), bot = Math.min(0.14, 64 / h);   // share of the stage kept clear above and below
+    // on a phone the unit is one toy wide and as tall as it needs: the stage grows and the page scrolls down it
+    stage.style.height = cols === 1 ? Math.round(hello.offsetTop + hello.offsetHeight + 14 + w / W * H + 64) + 'px' : '';
+    const h = stage.clientHeight, asp = w / h;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(w, h, false);
+    const top = Math.min(cols === 1 ? 0.9 : 0.42, (hello.offsetTop + hello.offsetHeight + 14) / h), bot = Math.min(0.14, 64 / h);   // share of the stage kept clear above and below
     const tan = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
     const needH = Math.max(H / (1 - top - bot), W / asp);
     view.dist = needH / 2 / tan + D / 2; view.y = (top - bot) / 2 * needH; view.x = 0;
@@ -294,7 +297,7 @@ function start() {
       const e = 1 - Math.pow(1 - drop, 3) * Math.cos(drop * 9);
       ch.root.scale.setScalar(0.4 + 0.6 * Math.min(1, drop * 2)); ch.root.position.y = ch.home.y + (1 - e) * 0.5; ch.root.visible = true;
       if (ch.head) {                      // heads follow the pointer
-        ch.head.getWorldPosition(hp); const dx = lookAt.x - hp.x, dy = lookAt.y - hp.y, dz = lookAt.z - hp.z;
+        ch.head.getWorldPosition(hp); const dx = lookAt.x - hp.x, dy = hasPtr || cols > 1 ? lookAt.y - hp.y : Math.sin(t * 0.27 + ch.stop.i) * 0.5, dz = lookAt.z - hp.z;
         const yaw = THREE.MathUtils.clamp(Math.atan2(dx, dz) - ch.root.rotation.y, -0.7, 0.7), pitch = THREE.MathUtils.clamp(Math.atan2(dy, Math.hypot(dx, dz)), -0.35, 0.4);
         const k = 1 - Math.pow(0.002, dt); ch.yaw += (yaw - ch.yaw) * k; ch.pitch += (pitch - ch.pitch) * k;
         eul.set(-ch.pitch * 0.8, ch.yaw * 0.8, 0); (ch.turn || ch.head).quaternion.multiply(q.setFromEuler(eul));
