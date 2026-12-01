@@ -92,7 +92,7 @@ h1 { font: 500 clamp(2.2rem, 6vw, 3.5rem)/1.1 var(--f-display); letter-spacing: 
 .yt { position: relative; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 60px -25px rgba(0,0,0,0.85); background: #000; }
 .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .media video, .media img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); box-shadow: 0 30px 60px -25px rgba(0,0,0,0.85); }
-.strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; }
+.strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; max-width: 480px; }
 .strip img { border-radius: 10px; }
 .strip.book { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; max-width: 560px; }
 .logline { font-size: 1.28rem; color: var(--moon); font-style: italic; margin: 0 0 0.8rem; }
@@ -129,11 +129,11 @@ h3 { font: 500 1.05rem/1.3 var(--f-display); color: var(--moon); letter-spacing:
 
 /* Highlight figures */
 .hl { color: var(--moon); font-weight: 500; font-style: normal; }
-.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; margin: 0 0 1.4rem; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.8rem; margin: 0 0 1.4rem; }
 .stat { background: var(--panel); border: 1px solid var(--line); border-top: 2px solid var(--ember); border-radius: 4px; padding: 1rem 1.1rem; }
 .stat b { display: block; font: 500 clamp(1.6rem, 4vw, 2.3rem)/1.1 var(--f-display); color: var(--moon); letter-spacing: 0.02em; }
 .stat span { color: var(--mist); font-size: 1rem; }
-@media (max-width: 520px) { .stats { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .stats { grid-template-columns: 1fr 1fr; } }
 
 .caps { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.7rem; margin: 0 0 1.4rem; }
 .cap { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 0.9rem 1rem; }
@@ -211,8 +211,8 @@ footer { text-align: center; color: var(--mist); font-size: 0.95rem; padding-bot
       <div>
         <h2>My best work</h2>
         <ul>
-          <li><a href="#drowned-hymn">A Man Turned the River</a> <span>&middot; novel, 2027</span></li>
           <li><a href="#geofast">Geofast: Battle of Nations</a> <span>&middot; game, 2025</span></li>
+          <li><a href="#drowned-hymn">A Man Turned the River</a> <span>&middot; novel, 2027</span></li>
           <li><a href="#other">Other works</a> <span>&middot; open-source code</span></li>
           <li><a href="#experience">Experience</a> <span>&middot; 2012 to now</span></li>
         </ul>
@@ -227,26 +227,6 @@ footer { text-align: center; color: var(--mist); font-size: 0.95rem; padding-bot
       </div>
     </div>
 
-    <section class="project" id="drowned-hymn" aria-labelledby="dh-h">
-      <h2 id="dh-h">A Man Turned the River</h2>
-      <p class="credit">Author, cover designer | The Drowned Hymn, Book One | January 2027</p>
-      <div class="media strip book">
-        <a href="/drowned-hymn/"><img src="/drowned-hymn/cover.jpg" alt="Cover of A Man Turned the River: a moonlit valley, a river falling through a breach in an earthen wall, a man with a pick axe" width="1000" height="1600"></a>
-        <a href="/drowned-hymn/"><img src="/drowned-hymn/map.jpg" alt="Map of the river kingdoms of The Drowned Hymn" loading="lazy"></a>
-      </div>
-      <p class="logline">A kingdom built on a song. A boy who saw what the song hides.</p>
-      <p>The first book of an epic fantasy set in a world of river kingdoms and rival houses, where every house must sing a hymn back to its king. It follows five people across rival houses as an old man's memory, of a bank, a man and the water, threatens the song the kingdom stands on.</p>
-      <p class="links"><a href="/drowned-hymn/">The world of the book</a> <span class="sep">|</span> <a href="/drowned-hymn/">Join the reader list</a></p>
-      <h3>What I did for the book</h3>
-      <ul class="did">
-        <li>Wrote the series: three books, with <b>Book One</b> out on Kindle on 7 January 2027</li>
-        <li>Built the world: houses, their sigils and words, a map, and a record of the facts so the three books never contradict each other</li>
-        <li>Designed the <b>cover</b> as code, so every size and format is drawn from one source</li>
-        <li>Made the <b>reader site</b>, with a painted portrait of every person in the book</li>
-      </ul>
-      <ul class="tags"><li>#EpicFantasy</li><li>#VedicWorld</li><li>#Trilogy</li><li>#Kindle</li><li>#SelfPublished</li></ul>
-    </section>
-
     <section class="project" id="geofast" aria-labelledby="gf-h">
       <h2 id="gf-h">Geofast: Battle of Nations</h2>
       <p class="credit">Co-founder &amp; CTO | Geofast Games | January 2025 to now</p>
@@ -254,6 +234,7 @@ footer { text-align: center; color: var(--mist); font-size: 0.95rem; padding-bot
         <div class="stat"><b>500K+</b><span>organic downloads</span></div>
         <div class="stat"><b>USD 150K</b><span>revenue</span></div>
         <div class="stat"><b>0 &rarr; 1</b><span>bootstrapped, no outside funding</span></div>
+        <div class="stat"><b>5x</b><span>faster development, AI-native</span></div>
       </div>
       <div class="media">
         <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/kGL54_y-HdA?rel=0" title="Geofast: Battle of Nations | Last Heart (Official Trailer)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
@@ -276,6 +257,26 @@ footer { text-align: center; color: var(--mist); font-size: 0.95rem; padding-bot
         <div class="cap"><b>CRM</b><span>Player support, moderation and community, run by our own tools</span></div>
       </div>
       <ul class="tags"><li>#AINative</li><li>#Strategy</li><li>#Multiplayer</li><li>#Godot</li><li>#iOS</li><li>#Android</li><li>#Bootstrapped</li></ul>
+    </section>
+
+    <section class="project" id="drowned-hymn" aria-labelledby="dh-h">
+      <h2 id="dh-h">A Man Turned the River</h2>
+      <p class="credit">Author, cover designer | The Drowned Hymn, Book One | January 2027</p>
+      <div class="media strip book">
+        <a href="/drowned-hymn/"><img src="/drowned-hymn/cover.jpg" alt="Cover of A Man Turned the River: a moonlit valley, a river falling through a breach in an earthen wall, a man with a pick axe" width="1000" height="1600"></a>
+        <a href="/drowned-hymn/"><img src="/drowned-hymn/map.jpg" alt="Map of the river kingdoms of The Drowned Hymn" loading="lazy"></a>
+      </div>
+      <p class="logline">A kingdom built on a song. A boy who saw what the song hides.</p>
+      <p>The first book of an epic fantasy set in a world of river kingdoms and rival houses, where every house must sing a hymn back to its king. It follows five people across rival houses as an old man's memory, of a bank, a man and the water, threatens the song the kingdom stands on.</p>
+      <p class="links"><a href="/drowned-hymn/">The world of the book</a> <span class="sep">|</span> <a href="/drowned-hymn/">Join the reader list</a></p>
+      <h3>What I did for the book</h3>
+      <ul class="did">
+        <li>Wrote the series: three books, with <b>Book One</b> out on Kindle on 7 January 2027</li>
+        <li>Built the world: houses, their sigils and words, a map, and a record of the facts so the three books never contradict each other</li>
+        <li>Designed the <b>cover</b> as code, so every size and format is drawn from one source</li>
+        <li>Made the <b>reader site</b>, with a painted portrait of every person in the book</li>
+      </ul>
+      <ul class="tags"><li>#EpicFantasy</li><li>#VedicWorld</li><li>#Trilogy</li><li>#Kindle</li><li>#SelfPublished</li></ul>
     </section>
 
     <section class="project" id="other" aria-labelledby="ow-h">
