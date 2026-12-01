@@ -10,225 +10,53 @@
 <meta property="og:image" content="https://utkarshtrivedi.me/img/geofast-teaser-poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400&display=swap">
-<style>
-/* One long scroll in the book site's moonlit colours. Hero with quick facts, a jump menu,
-   featured projects on one template (credit line, media, logline, links, "What I did", tags),
-   smaller works as cards, an About told in statement headings, and a playful sign-off. */
-:root {
-  --night: #12142a;
-  --night-deep: #0b0c1b;
-  --panel: rgba(10, 11, 26, 0.6);
-  --line: rgba(217, 214, 223, 0.16);
-  --silver: #d9d6df;
-  --mist: #9c99b2;
-  --moon: #ece7da;
-  --ember: #d98a4a;
-  --f-display: "Cinzel", "Trajan Pro", Georgia, serif;
-  --f-body: "EB Garamond", Garamond, "Times New Roman", serif;
-  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
-  color-scheme: dark;
-}
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body {
-  margin: 0;
-  background: radial-gradient(ellipse 70% 40% at 50% 0%, #23264a 0%, var(--night) 55%, var(--night-deep) 100%) var(--night-deep);
-  background-attachment: fixed;
-  color: var(--silver);
-  font: 400 1.16rem/1.6 var(--f-body);
-}
-a { color: var(--moon); text-underline-offset: 3px; text-decoration-color: rgba(217, 138, 74, 0.6); }
-a:hover { text-decoration-color: var(--ember); }
-a:focus-visible, .go:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px; border-radius: 2px; }
-.wrap { max-width: 1000px; margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left, 0px)); }
-
-/* Top bar */
-.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.2rem; }
-.mark {
-  font: 500 0.95rem/1 var(--f-display); letter-spacing: 0.12em; color: var(--moon); text-decoration: none;
-  border: 1px solid rgba(236, 231, 218, 0.4); border-radius: 50%; width: 2.6rem; height: 2.6rem;
-  display: grid; place-items: center;
-}
-.top nav { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; font: 400 0.76rem/1 var(--f-display); letter-spacing: 0.2em; text-transform: uppercase; }
-.top nav a { color: var(--mist); text-decoration: none; padding: 0.5rem 0; }
-.top nav a:hover { color: var(--moon); }
-
-/* Hero */
-.hero { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 3.5rem); align-items: center; padding-block: clamp(3rem, 8vw, 5.5rem) clamp(2rem, 5vw, 3rem); }
-.monogram img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
-.monogram.photo { padding: 0; overflow: hidden; border: 2px solid rgba(236, 231, 218, 0.5); }
-.monogram {
-  width: clamp(120px, 18vw, 170px); aspect-ratio: 1; border-radius: 50%;
-  display: grid; place-items: center;
-  font: 500 clamp(2.4rem, 5vw, 3.2rem)/1 var(--f-display); letter-spacing: 0.06em; color: var(--moon);
-  background: radial-gradient(circle at 50% 35%, #2b2f5c, #14162e 70%);
-  border: 1px solid rgba(236, 231, 218, 0.35);
-  box-shadow: 0 0 60px -10px rgba(140, 140, 200, 0.35);
-}
-h1 { font: 500 clamp(2.2rem, 6vw, 3.5rem)/1.1 var(--f-display); letter-spacing: 0.07em; color: var(--moon); margin: 0; }
-.roles { font: 400 0.82rem/1.6 var(--f-display); letter-spacing: 0.24em; text-transform: uppercase; color: var(--ember); margin: 0.8rem 0 1rem; }
-.hero p { margin: 0 0 1rem; max-width: 58ch; }
-.facts-title { font: 500 0.78rem/1 var(--f-display); letter-spacing: 0.22em; text-transform: uppercase; color: var(--mist); margin: 1.4rem 0 0.6rem; }
-.quick { margin: 0; padding-left: 1.1rem; font-style: italic; }
-.quick li { margin: 0.2rem 0; }
-.quick li::marker { color: var(--ember); }
-.where { margin-top: 1.2rem !important; color: var(--mist); }
-.hint { text-align: center; color: var(--mist); font-style: italic; margin: 0 0 2.5rem; }
-
-/* Jump menu */
-.jump { border-top: 1px solid var(--line); padding-block: 2.2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2.5rem; }
-.jump h2 { font: 500 0.82rem/1 var(--f-display); letter-spacing: 0.24em; text-transform: uppercase; color: var(--mist); margin: 0 0 0.9rem; }
-.jump ul { list-style: none; margin: 0; padding: 0; }
-.jump li { margin: 0.35rem 0; }
-.jump li span { color: var(--mist); font-size: 0.98rem; }
-
-/* Featured projects */
-.project { border-top: 1px solid var(--line); padding-block: clamp(2.5rem, 6vw, 4rem); scroll-margin-top: 1rem; }
-.project h2 { font: 500 clamp(1.6rem, 3.6vw, 2.2rem)/1.2 var(--f-display); color: var(--moon); letter-spacing: 0.04em; margin: 0; }
-.credit { font-style: italic; color: var(--ember); margin: 0.4rem 0 1.4rem; }
-.media { margin: 0 0 1.4rem; }
-.yt { position: relative; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 60px -25px rgba(0,0,0,0.85); background: #000; }
-.yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.media video, .media img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); box-shadow: 0 30px 60px -25px rgba(0,0,0,0.85); }
-.strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; max-width: 480px; }
-.strip img { border-radius: 10px; }
-.strip.book { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; max-width: 560px; }
-.logline { font-size: 1.28rem; color: var(--moon); font-style: italic; margin: 0 0 0.8rem; }
-.project p { max-width: 66ch; margin: 0 0 1rem; }
-.links { margin: 0 0 1.4rem; }
-.links a { margin-right: 0.3rem; }
-.links .sep { color: var(--mist); margin-right: 0.3rem; }
-h3 { font: 500 1.05rem/1.3 var(--f-display); color: var(--moon); letter-spacing: 0.06em; margin: 0 0 0.6rem; }
-.did { margin: 0 0 1.4rem; padding-left: 1.1rem; max-width: 66ch; }
-.did li { margin: 0.35rem 0; }
-.did li::marker { color: var(--ember); }
-.did b { color: var(--moon); font-weight: 500; }
-.tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0; padding: 0; list-style: none; }
-.tags li { font: 400 0.78rem/1 var(--f-mono); color: var(--mist); background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 0.35rem 0.5rem; }
-
-/* Other works */
-.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.4rem; }
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 1.3rem 1.4rem; display: flex; flex-direction: column; gap: 0.5rem; }
-.card h3 { margin: 0; }
-.card .credit { margin: 0; font-size: 1rem; }
-.card p { margin: 0; font-size: 1.05rem; }
-.card .tags { margin-top: auto; padding-top: 0.6rem; }
-
-/* About in statements */
-.about { border-top: 1px solid var(--line); padding-block: clamp(2.5rem, 6vw, 4rem); scroll-margin-top: 1rem; }
-.about > h2 { font: 500 clamp(1.6rem, 3.6vw, 2.2rem)/1.2 var(--f-display); color: var(--moon); letter-spacing: 0.04em; margin: 0 0 0.4rem; text-align: center; }
-.about > .sub { text-align: center; color: var(--mist); font-style: italic; margin: 0 0 2.4rem; }
-.stmt { margin: 0 0 2.2rem; }
-.stmt h3 {
-  font: italic 400 1.4rem/1.35 var(--f-body); letter-spacing: 0; color: var(--moon);
-  display: inline-block; padding-bottom: 0.3rem; border-bottom: 1px dashed rgba(217, 138, 74, 0.7); margin: 0 0 0.8rem;
-}
-.stmt p { margin: 0 0 0.8rem; max-width: 66ch; }
-
-/* Highlight figures */
-.hl { color: var(--moon); font-weight: 500; font-style: normal; }
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.8rem; margin: 0 0 1.4rem; }
-.stat { background: var(--panel); border: 1px solid var(--line); border-top: 2px solid var(--ember); border-radius: 4px; padding: 1rem 1.1rem; }
-.stat b { display: block; font: 500 clamp(1.6rem, 4vw, 2.3rem)/1.1 var(--f-display); color: var(--moon); letter-spacing: 0.02em; }
-.stat span { color: var(--mist); font-size: 1rem; }
-@media (max-width: 720px) { .stats { grid-template-columns: 1fr 1fr; } }
-
-.caps { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.7rem; margin: 0 0 1.4rem; }
-.cap { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 0.9rem 1rem; }
-.cap b { display: block; font: 500 0.95rem/1.3 var(--f-display); color: var(--moon); letter-spacing: 0.06em; margin-bottom: 0.3rem; }
-.cap span { font-size: 1rem; line-height: 1.45; }
-
-.vision { font-size: 1.22rem; line-height: 1.55; color: var(--moon); border-left: 2px solid var(--ember); padding-left: 1rem; max-width: 62ch; }
-
-/* Experience */
-.exp { border-top: 1px solid var(--line); padding-block: clamp(2.5rem, 6vw, 4rem); scroll-margin-top: 1rem; }
-.exp > h2 { font: 500 clamp(1.6rem, 3.6vw, 2.2rem)/1.2 var(--f-display); color: var(--moon); letter-spacing: 0.04em; margin: 0 0 1.8rem; }
-.job { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.4rem 1.6rem; padding: 1.1rem 0; border-bottom: 1px dashed var(--line); }
-.job:last-of-type { border-bottom: 0; }
-.when { font: 400 0.8rem/1.6 var(--f-mono); color: var(--mist); padding-top: 0.2rem; }
-.job h3 { margin: 0; }
-.job .org { color: var(--ember); font-style: italic; margin: 0 0 0.4rem; }
-.job ul { margin: 0; padding-left: 1.1rem; }
-.job li::marker { color: var(--ember); }
-.edu { margin-top: 1.4rem; color: var(--mist); }
-@media (max-width: 720px) { .job { grid-template-columns: 1fr; } }
-
-/* Sign-off */
-.bye { border-top: 1px solid var(--line); text-align: center; padding-block: clamp(2.5rem, 6vw, 4rem) 2rem; }
-.bye .monogram { margin: 1.2rem auto; width: 96px; font-size: 1.8rem; }
-.bye .cta { font: 500 1.2rem/1.4 var(--f-display); color: var(--moon); letter-spacing: 0.04em; margin: 0.6rem 0 1.2rem; }
-.buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; margin-bottom: 1.6rem; }
-.go {
-  display: inline-block; font: 500 0.78rem/1 var(--f-display); letter-spacing: 0.16em; text-transform: uppercase;
-  color: var(--night-deep); background: var(--moon); padding: 0.9rem 1.2rem; border-radius: 3px; text-decoration: none;
-}
-.go.ghost { background: transparent; color: var(--moon); border: 1px solid rgba(236, 231, 218, 0.45); }
-.go:hover { background: #fff; color: var(--night-deep); }
-footer { text-align: center; color: var(--mist); font-size: 0.95rem; padding-bottom: 3rem; }
-
-@media (max-width: 720px) {
-  .hero { grid-template-columns: 1fr; text-align: center; }
-  .monogram { margin: 0 auto; }
-  .hero p, .quick { margin-inline: auto; text-align: left; }
-  .jump, .cards { grid-template-columns: 1fr; }
-  .strip.book { grid-template-columns: 1fr 1fr; }
-}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&family=Cinzel:wght@500&family=EB+Garamond:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+<script type="module" src="shelf.js"></script>
 </head>
 <body>
-<div class="wrap" id="top">
-  <div class="top">
-    <a class="mark" href="#top" aria-label="Utkarsh Trivedi, back to top">UT</a>
-    <nav aria-label="Sections">
-      <a href="#work">Work</a>
-      <a href="#experience">Experience</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
+<header class="stage" id="top">
+  <canvas aria-hidden="true"></canvas>
+  <div class="hello">
+    <h1>Utkarsh Trivedi</h1>
+    <p class="roles">Writer <i>&amp;</i> game-studio CTO</p>
+    <p class="pitch">I write epic fantasy and build multiplayer games. This is my shelf. <b>Pick up a toy</b> and it will show you around.</p>
   </div>
+  <div class="bubble" aria-hidden="true"><b></b><span></span></div>
+  <nav class="chips" aria-label="What is on the shelf">
+    <button type="button" data-stop="geofast">The game</button>
+    <button type="button" data-stop="trailer">The trailer</button>
+    <button type="button" data-stop="drowned-hymn">The book</button>
+    <button type="button" data-stop="experience">Experience</button>
+    <button type="button" data-stop="about">About me</button>
+    <button type="button" data-stop="contact">Say hello</button>
+  </nav>
+  <a class="down" href="#plain">or read it as a plain page &darr;</a>
+</header>
 
-  <header class="hero">
-    <div class="monogram photo"><img src="img/headshot.jpg" alt="Utkarsh Trivedi" width="600" height="600"></div>
+<dialog id="sheet" aria-labelledby="sheet-who">
+  <div class="sheet-top"><p class="who" id="sheet-who"></p><button type="button" class="close" aria-label="Back to the shelf">Back to the shelf &times;</button></div>
+  <div class="sheet-body"></div>
+</dialog>
+
+<main class="wrap" id="plain">
+  <section class="card intro">
+    <img src="img/headshot.jpg" alt="Utkarsh Trivedi" width="600" height="600">
     <div>
-      <h1>Utkarsh Trivedi</h1>
-      <p class="roles">Writer &middot; Co-founder &amp; CTO, Geofast Games</p>
       <p>I write epic fantasy drawn from the ancient Vedic world, and I build real-time multiplayer games played all over the world. Before Geofast I spent 8+ years building enterprise data platforms.</p>
-      <p class="facts-title">Quick facts</p>
       <ul class="quick">
         <li><b class="hl">Bootstrapped Geofast Games from zero to one: 500K+ organic downloads and USD 150K in revenue</b></li>
         <li>Author of <em>The Drowned Hymn</em>, an epic fantasy in three books; Book One is out on 7 January 2027</li>
         <li>Built AI-native in-house capabilities for development, art, animation, analytics and CRM that cut the game development cycle by 5x</li>
-        <li>Before that, 8+ years at Mondelēz International leading data and cloud architecture</li>
+        <li>Before that, 8+ years at Mondel&#275;z International leading data and cloud architecture</li>
       </ul>
       <p class="where">Based in Bengaluru, India &middot; <a href="https://www.linkedin.com/in/utkarshtrivedi/">LinkedIn</a></p>
     </div>
-  </header>
-  <p class="hint">Scroll down for the work, or jump straight to what interests you.</p>
+  </section>
 
-  <main>
-    <div class="jump" id="work">
-      <div>
-        <h2>My best work</h2>
-        <ul>
-          <li><a href="#geofast">Geofast: Battle of Nations</a> <span>&middot; game, 2025</span></li>
-          <li><a href="#drowned-hymn">A Man Turned the River</a> <span>&middot; novel, 2027</span></li>
-          <li><a href="#experience">Experience</a> <span>&middot; 2012 to now</span></li>
-        </ul>
-      </div>
-      <div>
-        <h2>About Utkarsh&hellip;</h2>
-        <ul>
-          <li><a href="#as-writer">as a writer</a></li>
-          <li><a href="#as-maker">as a game maker</a></li>
-          <li><a href="#as-engineer">as an engineer and leader</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <section class="project" id="geofast" aria-labelledby="gf-h">
-      <h2 id="gf-h">Geofast: Battle of Nations</h2>
+  <section class="card project" id="geofast" aria-labelledby="gf-h">
+    <h2 id="gf-h">Geofast: Battle of Nations</h2>
       <p class="credit">Co-founder &amp; CTO | Geofast Games | January 2025 to now</p>
       <div class="stats">
         <div class="stat"><b>500K+</b><span>organic downloads</span></div>
@@ -236,17 +64,24 @@ footer { text-align: center; color: var(--mist); font-size: 0.95rem; padding-bot
         <div class="stat"><b>0 &rarr; 1</b><span>bootstrapped, no outside funding</span></div>
         <div class="stat"><b>5x</b><span>faster development, AI-native</span></div>
       </div>
-      <div class="media">
-        <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/kGL54_y-HdA?rel=0" title="Geofast: Battle of Nations | Last Heart (Official Trailer)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-      </div>
       <p class="logline">Choose your nation, upgrade your arsenal, and prove your country is the strongest.</p>
       <p>A turn-based strategy war game played online against people from all over the world. Every real-world country has its own leader, anthem and special weapons, and the top player of each country becomes its Nation Leader, who decides its allies and enemies. Bootstrapped from zero to one with no outside funding.</p>
-      <p class="links"><a href="https://apps.apple.com/app/id6740595527">App Store</a> <span class="sep">|</span> <a href="https://play.google.com/store/apps/details?id=com.geofast.geofastbattleofnations">Google Play</a> <span class="sep">|</span> <a href="https://geofastgames.com">geofastgames.com</a> <span class="sep">|</span> <a href="https://www.youtube.com/watch?v=kGL54_y-HdA">Watch the trailer on YouTube</a> <span class="sep">|</span> <a href="https://discord.gg/czV5cM8rux">Discord</a></p>
+      <p class="links"><a href="https://apps.apple.com/app/id6740595527">App Store</a> <span class="sep">|</span> <a href="https://play.google.com/store/apps/details?id=com.geofast.geofastbattleofnations">Google Play</a> <span class="sep">|</span> <a href="https://geofastgames.com">geofastgames.com</a> <span class="sep">|</span> <a href="https://discord.gg/czV5cM8rux">Discord</a></p>
       <div class="media strip">
         <img src="img/geofast-01_battle.jpg" alt="Battle screen: ten nations in a ring, each with a leader, hearts and nukes, and a row of weapons below" width="560" height="1211" loading="lazy">
         <img src="img/geofast-02_tw_map.jpg" alt="World map of the Americas split into coloured hex territories with national flags" width="560" height="1211" loading="lazy">
         <img src="img/geofast-03_weapons.jpg" alt="Upgrade screen: weapons to unlock with coins, among them a hammer, bomb, dynamite, hacker, magnet and tank" width="560" height="1211" loading="lazy">
       </div>
+      <ul class="tags"><li>#AINative</li><li>#Strategy</li><li>#Multiplayer</li><li>#Godot</li><li>#iOS</li><li>#Android</li><li>#Bootstrapped</li></ul>
+  </section>
+
+  <section class="card project" id="trailer" aria-labelledby="tr-h">
+    <h2 id="tr-h">Last Heart, the trailer</h2>
+      <p class="credit">Geofast: Battle of Nations | official trailer</p>
+      <div class="media">
+        <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/kGL54_y-HdA?rel=0" title="Geofast: Battle of Nations | Last Heart (Official Trailer)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      </div>
+      <p>The toys on the shelf above are its cast. Each one began as a drawing, became a 3D character, and was given a face and a body that can act.</p>
       <h3>How we built it</h3>
       <p>We did not grow a big studio. Instead we built <b>AI-native capabilities in house</b>, one for every part of running a game, so a very small team could do the work of a large one. Together they cut our game development cycle by <b>5x</b>.</p>
       <div class="caps">
@@ -256,15 +91,15 @@ footer { text-align: center; color: var(--mist); font-size: 0.95rem; padding-bot
         <div class="cap"><b>Analytics</b><span>Revenue, retention and economy models that tell us what to build next</span></div>
         <div class="cap"><b>CRM</b><span>Player support, moderation and community, run by our own tools</span></div>
       </div>
-      <ul class="tags"><li>#AINative</li><li>#Strategy</li><li>#Multiplayer</li><li>#Godot</li><li>#iOS</li><li>#Android</li><li>#Bootstrapped</li></ul>
-    </section>
+      <p class="links"><a href="https://www.youtube.com/watch?v=kGL54_y-HdA">Watch the trailer on YouTube</a></p>
+  </section>
 
-    <section class="project" id="drowned-hymn" aria-labelledby="dh-h">
-      <h2 id="dh-h">A Man Turned the River</h2>
+  <section class="card project book" id="drowned-hymn" aria-labelledby="dh-h">
+    <h2 id="dh-h">A Man Turned the River</h2>
       <p class="credit">Author | The Drowned Hymn, Book One | January 2027</p>
       <div class="media strip book">
-        <a href="/drowned-hymn/"><img src="/drowned-hymn/cover.jpg" alt="Cover of A Man Turned the River: a moonlit valley, a river falling through a breach in an earthen wall, a man with a pick axe" width="1000" height="1600"></a>
-        <a href="/drowned-hymn/"><img src="/drowned-hymn/map.jpg" alt="Map of the river kingdoms of The Drowned Hymn" loading="lazy"></a>
+        <a href="/drowned-hymn/"><img src="img/book-cover.jpg" alt="Cover of A Man Turned the River: a moonlit valley, a river falling through a breach in an earthen wall, a man with a pick axe" width="1000" height="1600"></a>
+        <a href="/drowned-hymn/"><img src="img/book-map.jpg" alt="Map of the river kingdoms of The Drowned Hymn" loading="lazy"></a>
       </div>
       <p class="logline">A kingdom built on a song. A boy who saw what the song hides.</p>
       <p>The first book of an epic fantasy set in a world of river kingdoms and rival houses, where every house must sing a hymn back to its king. It follows five people across rival houses as an old man's memory, of a bank, a man and the water, threatens the song the kingdom stands on.</p>
@@ -277,10 +112,10 @@ footer { text-align: center; color: var(--mist); font-size: 0.95rem; padding-bot
       </div>
       <p class="links"><b>Book One</b> is out on Kindle on 7 January 2027. <a href="/drowned-hymn/">Meet the people of the story</a></p>
       <ul class="tags"><li>#EpicFantasy</li><li>#VedicWorld</li><li>#Trilogy</li><li>#Kindle</li><li>#SelfPublished</li></ul>
-    </section>
+  </section>
 
-    <section class="exp" id="experience" aria-labelledby="exp-h">
-      <h2 id="exp-h">Experience</h2>
+  <section class="card exp" id="experience" aria-labelledby="exp-h">
+    <h2 id="exp-h">Experience</h2>
       <div class="job">
         <p class="when">Jan 2025 &ndash; now</p>
         <div>
@@ -321,10 +156,10 @@ footer { text-align: center; color: var(--mist); font-size: 0.95rem; padding-bot
         </div>
       </div>
       <p class="edu">Education: MBA, Indian Institute of Management Mumbai &middot; Indian Institute of Technology Kanpur</p>
-    </section>
+  </section>
 
-    <section class="about" id="about" aria-labelledby="about-h">
-      <h2 id="about-h">But who is Utkarsh?</h2>
+  <section class="card about" id="about" aria-labelledby="about-h">
+    <h2 id="about-h">But who is Utkarsh?</h2>
       <p class="sub">One person, three trades, and they feed each other.</p>
 
       <div class="stmt" id="as-writer">
@@ -346,23 +181,20 @@ footer { text-align: center; color: var(--mist); font-size: 0.95rem; padding-bot
         <h3>&ldquo;Away from the desk.&rdquo;</h3>
         <p>I live in Bengaluru, India. I follow orbital spaceflight, bake from scratch, and am introducing my daughter to the worlds of fantasy.</p>
       </div>
-    </section>
+  </section>
 
-    <section class="bye" id="contact" aria-labelledby="bye-h">
-      <p class="hint" style="margin:0">Oh, you scrolled to the bottom! This site is hand-made, one HTML file.</p>
-      <div class="monogram photo"><img src="img/headshot.jpg" alt="" width="600" height="600" loading="lazy"></div>
-      <h2 class="cta" id="bye-h">Want to talk books, games or data?</h2>
+  <section class="card bye" id="contact" aria-labelledby="bye-h">
+    <h2 class="cta" id="bye-h">Want to talk books, games or data?</h2>
+      <p>The quickest way to reach me is LinkedIn. Players find me on the Geofast Discord, and readers on the reader list.</p>
       <div class="buttons">
         <a class="go" href="https://www.linkedin.com/in/utkarshtrivedi/">LinkedIn</a>
         <a class="go ghost" href="https://github.com/utkarshtrivedimdz">GitHub</a>
         <a class="go ghost" href="https://discord.gg/czV5cM8rux">Geofast Discord</a>
         <a class="go ghost" href="/drowned-hymn/">Reader list</a>
       </div>
-      <p><a href="#top">Return to top</a></p>
-    </section>
-  </main>
+  </section>
+</main>
 
-  <footer>Copyright &copy; Utkarsh Trivedi 2026</footer>
-</div>
+<footer>Hand-made. The toys are the cast of the Geofast trailer. <a href="#top">Back to the shelf</a><br>Copyright &copy; Utkarsh Trivedi 2026</footer>
 </body>
 </html>
